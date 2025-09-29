@@ -1,210 +1,134 @@
-# Hospital Management System
+# Restaurant Menu Manager with Flask
 
-A comprehensive full-stack web application built with Flask and PostgreSQL for managing hospital operations including patients, doctors, departments, and appointments.
+A simple web application for managing restaurant menu items using Flask and PostgreSQL.
 
-## 🏥 What It Is
+## Features
 
-The Hospital Management System is a web-based application designed to streamline hospital operations by providing a centralized platform for managing:
+- **View Menu**: Display all menu items in both card and table format
+- **Add Items**: Add new menu items with name and price
+- **Update Items**: Edit existing menu items
+- **Delete Items**: Remove items from the menu
+- **Responsive Design**: Works on desktop and mobile devices
+- **Modern UI**: Clean, Bootstrap-based interface
 
-- **Patient Records**: Complete patient information, medical history, and contact details
-- **Doctor Management**: Doctor profiles, specializations, and department assignments
-- **Department Organization**: Hospital departments with location and head doctor information
-- **Appointment Scheduling**: Patient-doctor appointment management with status tracking
-- **Analytics Dashboard**: Real-time statistics and data visualization
+## Prerequisites
 
-## 🚀 Features
+- Python 3.7+
+- PostgreSQL database
+- Existing `menu_items` table with columns: `id`, `name`, `price`
 
-### ✅ Mandatory Features (Implemented)
-- **CRUD Operations**: Create, Read, Update, Delete for all entities
-- **Pagination**: 6 items per page for better performance
-- **Search Functionality**: Search across patient names and other entities
-- **Responsive Design**: Mobile-friendly interface using Tailwind CSS
-- **Flash Messages**: User feedback for successful operations and errors
-- **Form Validation**: Proper error handling and input validation
-- **Dashboard**: Statistics page with Chart.js visualizations
-- **Database Relationships**: Proper foreign keys with CASCADE delete
+## Installation
 
-### 🎯 Database Design
-- **Primary Entities**: Patients, Doctors, Departments, Appointments
-- **Secondary Entities**: Patient-Doctor relationships (many-to-many)
-- **Foreign Key Constraints**: Proper relationships with CASCADE delete
-- **Sample Data**: Pre-populated with 10+ records for each entity
+1. **Clone or download the project**
+   ```bash
+   cd "Restaurant Menu Manager with Flask"
+   ```
 
-### 📊 Analytics & Visualization
-- Patient demographics by gender
-- Appointment status distribution
-- Doctor distribution across departments
-- Real-time statistics dashboard
+2. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-## 🛠️ Technology Stack
+3. **Set up environment variables**
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Edit `.env` file with your database credentials:
+   ```
+   DB_HOST=localhost
+   DB_NAME=restaurant_db
+   DB_USER=postgres
+   DB_PASSWORD=your_password_here
+   DB_PORT=5432
+   SECRET_KEY=your-secret-key-here
+   ```
 
-- **Backend**: Flask (Python)
-- **Database**: PostgreSQL
-- **Frontend**: HTML5, Tailwind CSS, JavaScript
-- **Charts**: Chart.js for data visualization
-- **Icons**: Font Awesome
-- **Environment**: Python 3.8+
+4. **Ensure your PostgreSQL database is running**
+   - Make sure PostgreSQL is installed and running
+   - Verify your database exists
+   - Ensure the `menu_items` table exists with the correct schema
 
-## 📋 Prerequisites
+## Database Schema
 
-Before running this application, ensure you have:
+The application expects a `menu_items` table with the following structure:
 
-1. **Python 3.8+** installed
-2. **PostgreSQL** database server running
-3. **pip** (Python package installer)
-
-## 🚀 How to Run It
-
-### Step 1: Clone and Setup
-```bash
-# Navigate to the project directory
-cd "Hospital Management System"
-
-# Create a virtual environment (recommended)
-python -m venv venv
-
-# Activate virtual environment
-# On Windows:
-venv\Scripts\activate
-# On macOS/Linux:
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
+```sql
+CREATE TABLE menu_items (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    price DECIMAL(10,2) NOT NULL
+);
 ```
 
-### Step 2: Database Setup
-```bash
-# Create a PostgreSQL database
-# Connect to PostgreSQL and run:
-CREATE DATABASE hospital_db;
+## Usage
 
-# Or use psql command line:
-createdb hospital_db
-```
+1. **Start the Flask application**
+   ```bash
+   python app.py
+   ```
 
-### Step 3: Environment Configuration
-```bash
-# Copy the environment example file
-cp .env.example .env
+2. **Open your web browser**
+   Navigate to `http://localhost:5000`
 
-# Edit .env file with your database credentials:
-# DATABASE_URL=postgresql://username:password@localhost:5432/hospital_db
-```
+3. **Use the application**
+   - View all menu items on the main page
+   - Click "Add New Item" to add items
+   - Click "Edit" to modify existing items
+   - Click "Delete" to remove items (with confirmation)
 
-### Step 4: Run the Application
-```bash
-# Start the Flask application
-python index.py
-```
+## Routes
 
-The application will be available at: `http://localhost:5000`
+- `/` - Redirects to menu page
+- `/menu` - Display all menu items
+- `/add` - Form to add new menu item
+- `/update/<item_id>` - Form to update existing item
+- `/delete/<item_id>` - Delete item by ID
 
-### Step 5: Access the Application
-Open your web browser and navigate to `http://localhost:5000` to access the Hospital Management System.
+## Features
 
-## 📁 Project Structure
+### User Interface
+- **Responsive Design**: Works on all device sizes
+- **Card Layout**: Beautiful card-based display for menu items
+- **Table View**: Detailed table view for larger screens
+- **Bootstrap Styling**: Modern, professional appearance
+- **Font Awesome Icons**: Intuitive iconography
 
-```
-Hospital Management System/
-├── index.py                 # Main Flask application
-├── requirements.txt         # Python dependencies
-├── .env.example            # Environment variables template
-├── README.md               # This file
-├── templates/              # HTML templates
-│   ├── base.html          # Base template with navigation
-│   ├── index.html         # Dashboard/Statistics page
-│   └── patients/          # Patient-related templates
-│       ├── list.html      # Patient listing with pagination
-│       ├── create.html    # Add new patient form
-│       ├── details.html   # Patient details view
-│       └── edit.html      # Edit patient form
-├── models/                # Database models
-│   ├── __init__.py
-│   └── hospital_models.py # SQLAlchemy models
-└── database/              # Database configuration
-    ├── index.py           # Database initialization
-    └── seed/              # Sample data
-        └── index.sql      # Database schema and seed data
-```
-
-## 🎯 Key Features Explained
-
-### Dashboard
-- Real-time statistics showing total patients, doctors, departments, and appointments
-- Interactive charts displaying patient demographics and appointment status
-- Quick action buttons for common operations
-
-### Patient Management
-- Complete CRUD operations for patient records
-- Search functionality across patient names
-- Pagination for large datasets (6 items per page)
-- Detailed patient view with appointment history
-
-### Doctor Management
-- Doctor profiles with specialization and department assignments
-- Experience tracking and contact information
-- Department-based organization
-
-### Appointment System
-- Schedule appointments between patients and doctors
-- Status tracking (scheduled, completed, cancelled)
-- Date and time management
-
-### Responsive Design
-- Mobile-friendly interface using Tailwind CSS
-- Collapsible navigation for small screens
-- Touch-friendly buttons and forms
-
-## 🔧 Configuration
-
-### Database Connection
-Update the `DATABASE_URL` in your `.env` file:
-```env
-DATABASE_URL=postgresql://username:password@localhost:5432/hospital_db
-```
+### Functionality
+- **Form Validation**: Client and server-side validation
+- **Error Handling**: Comprehensive error messages
+- **Flash Messages**: User feedback for all operations
+- **Confirmation Dialogs**: Safe deletion with confirmation
+- **Price Formatting**: Proper currency display
 
 ### Security
-Change the `SECRET_KEY` in production:
-```env
-SECRET_KEY=your-secure-secret-key-here
-```
+- **Input Validation**: Prevents invalid data entry
+- **SQL Injection Protection**: Uses parameterized queries
+- **CSRF Protection**: Flask's built-in CSRF protection
 
-## 🐛 Troubleshooting
+## Development
 
-### Common Issues
+The application is built with:
+- **Flask**: Web framework
+- **psycopg2**: PostgreSQL adapter
+- **Bootstrap 5**: CSS framework
+- **Font Awesome**: Icons
+- **python-dotenv**: Environment variable management
 
-1. **Database Connection Error**
-   - Ensure PostgreSQL is running
-   - Verify database credentials in `.env` file
-   - Check if the database exists
+## Troubleshooting
 
-2. **Module Not Found Error**
-   - Activate virtual environment
-   - Install requirements: `pip install -r requirements.txt`
+### Database Connection Issues
+- Verify PostgreSQL is running
+- Check database credentials in `.env` file
+- Ensure the database and table exist
+- Check firewall settings if using remote database
 
-3. **Port Already in Use**
-   - Change the port in `index.py` or kill the process using port 5000
+### Common Errors
+- **"Database connection failed"**: Check your database configuration
+- **"Item not found"**: The item ID doesn't exist in the database
+- **"Price must be a valid number"**: Enter a numeric value for price
 
-## 📈 Future Enhancements
-
-This application provides a solid foundation for a hospital management system. Potential enhancements include:
-
-- User authentication and role-based access
-- Image upload for patient/doctor profiles
-- Email notifications for appointments
-- Advanced reporting and analytics
-- API endpoints for mobile app integration
-- Real-time notifications using WebSockets
-
-## 🤝 Contributing
-
-This project was built for a hackathon. Feel free to fork and enhance it for your own needs!
-
-## 📄 License
+## License
 
 This project is open source and available under the MIT License.
 
----
-
-**Built with ❤️ for the Hackathon** 🚀

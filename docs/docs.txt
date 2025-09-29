@@ -1,0 +1,85 @@
+Restaurant Menu Manager with Flask
+
+Description
+You’ve already built a restaurant menu manager in the terminal using PostgreSQL and Python.
+Now, you’ll remake it as a simple web application using Flask.
+
+The manager should be able to:
+
+
+
+
+
+View the menu
+
+
+
+Add an item
+
+
+
+Delete an item
+
+
+
+Update an item
+
+
+
+📌 Part 1 – Setup
+
+
+
+
+
+Reuse your existing PostgreSQL database and the Menu_Items table.
+
+
+
+Create a new Flask project (app.py).
+
+
+
+Connect your Flask app to the database using psycopg2 (or sqlalchemy if you prefer).
+
+
+
+📌 Part 2 – Routes
+
+Implement the following routes in app.py:
+
+
+
+
+
+/menu → Show all menu items (list from database).
+
+
+
+/add → Form to add a new item (name + price).
+
+
+
+/delete/<item_id> → Delete an item by ID.
+
+
+
+/update/<item_id> → Form to update an item’s name and/or price.
+
+
+
+✅ Deliverables
+
+
+
+
+
+Flask app (app.py) with working CRUD routes.
+
+
+
+API endpoint routes using the right http methods
+
+
+
+Demonstration of database operations working through the web UI.
